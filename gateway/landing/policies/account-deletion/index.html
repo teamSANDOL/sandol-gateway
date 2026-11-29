@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko" data-brand="{{BRAND}}">
+<head>
+<meta charset="utf-8">
+<!--
+내용 원본: sandol_FE docs/account-deletion.html(9503c95)을 개인정보 처리방침 제12조·제23조의 기한에 맞춰 정리했습니다.
+서비스명은 {{BRAND_NAME}} 토큰으로 치환됩니다(게이트웨이 sub_filter).
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BRAND_NAME}} 계정 삭제 안내</title>
+<meta name="description" content="{{BRAND_NAME}} 계정 삭제 요청 방법 안내입니다.">
+<link rel="canonical" href="https://{{BRAND_DOMAIN}}/policies/account-deletion/">
+<meta property="og:url" content="https://{{BRAND_DOMAIN}}/policies/account-deletion/">
+<meta property="og:title" content="{{BRAND_NAME}} 계정 삭제 안내">
+<link rel="icon" sizes="any" href="/favicon.ico">
+<link rel="icon" type="{{BRAND_ICON_TYPE}}" href="{{BRAND_ICON}}">
+<link rel="apple-touch-icon" href="{{BRAND_APPLE_ICON}}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/policy.css">
+</head>
+<body>
+<nav class="bar">
+  <a class="brand" href="/"><img class="bi" src="{{BRAND_ICON}}" alt="{{BRAND_NAME}}"><span class="name">{{BRAND_NAME}}</span></a>
+  <a class="home" href="/">홈으로</a>
+</nav>
+<main class="doc">
+  <header>
+    <h1>계정 삭제 안내</h1>
+    <p class="lead">{{BRAND_NAME}} 계정과 관련 데이터는 아래 두 가지 방법 중 하나로 삭제할 수 있습니다. 어느 쪽이든 삭제되는 데이터와 처리 기간은 같습니다.</p>
+  </header>
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+<li><a href="#app">방법 1. 앱에서 직접 탈퇴</a></li>
+<li><a href="#web">방법 2. 이메일로 요청</a></li>
+<li><a href="#process">삭제 처리 기간</a></li>
+<li><a href="#data">삭제되는 데이터와 보관되는 데이터</a></li>
+    </ol>
+  </nav>
+<section id="app">
+<h2>방법 1. 앱에서 직접 탈퇴</h2>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>앱에 로그인합니다.</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>홈 화면 오른쪽 위 프로필 아이콘을 눌러 <strong>마이페이지</strong>로 이동합니다.</p></div></li>
+<li><span class="mk">3.</span><div class="bd"><p>화면 맨 아래 <strong>회원 탈퇴</strong>를 누르고 확인합니다.</p></div></li>
+</ol>
+<p>확인하면 탈퇴 요청이 접수되고 앱에서 로그아웃됩니다. 연동 서비스까지의 삭제는 아래 "삭제 처리 기간"에 따라 진행됩니다.</p>
+</section>
+<section id="web">
+<h2>방법 2. 이메일로 요청</h2>
+<p>앱을 삭제했거나 로그인할 수 없는 경우 아래 내용을 담아 <a href="mailto:contact@quanect.kr">contact@quanect.kr</a>로 보내 주세요.</p>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>제목: [{{BRAND_NAME}}] 계정 삭제 요청</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>가입 시 사용한 아이디 또는 이메일 주소</p></div></li>
+<li><span class="mk">3.</span><div class="bd"><p>카카오 로그인으로 가입했다면 카카오 계정 이메일</p></div></li>
+</ol>
+<p>회사는 본인 확인 후 요청을 받은 날부터 10일 이내에 처리 결과를 알립니다.</p>
+</section>
+<section id="process">
+<h2>삭제 처리 기간</h2>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>계정과 연동 서비스(앱 서버의 푸시 등록 정보 등, 카카오 연결 해제 포함)의 정보 삭제는 자동 연동으로 처리되며, 연동에는 최대 7일이 걸릴 수 있습니다.</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>자동 연동이 실패하면 관리자가 직접 조치하며, 직접 조치가 끝나기까지 최대 30일이 걸릴 수 있습니다. 이 경우 조치 완료 여부를 이메일로 알릴 수 있습니다.</p></div></li>
+</ol>
+</section>
+<section id="data">
+<h2>삭제되는 데이터와 보관되는 데이터</h2>
+<p>삭제되는 데이터</p>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>아이디, 이름, 이메일 주소, 생년월일 등 계정 정보</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>카카오 로그인 연동 정보</p></div></li>
+<li><span class="mk">3.</span><div class="bd"><p>기기 푸시 토큰 등 앱 서버의 푸시 등록 정보, 알림 수신 설정, 광고성 정보 수신 동의·철회 이력</p></div></li>
+<li><span class="mk">4.</span><div class="bd"><p>기기에 저장된 로그인 토큰(앱에서 탈퇴한 경우)</p></div></li>
+</ol>
+<p>보관되는 데이터</p>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>서버 백업 사본: 탈퇴일로부터 최대 30일 이내에 삭제됩니다.</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>접속 기록(IP 주소, 요청 시각): 생성일부터 최대 1년간 보관하며, 「통신비밀보호법」에 따른 보관 기간(3개월)이 지난 기록은 그 전에 파기할 수 있습니다.</p></div></li>
+<li><span class="mk">3.</span><div class="bd"><p>Firebase Analytics 앱 이용 기록: 수집일로부터 14개월이 지나면 삭제됩니다.</p></div></li>
+</ol>
+<p>위치 정보는 서버에 저장되지 않으므로 삭제 대상이 없습니다. 자세한 내용은 <a href="/policies/privacy/">개인정보 처리방침</a>을 참고하세요.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="fb"><img class="bi" src="{{BRAND_ICON}}" alt="{{BRAND_NAME}}"><span class="fn">{{BRAND_NAME}}</span></div>
+  <div class="fl">
+<a href="/policies/privacy/">개인정보 처리방침</a>
+<a href="/policies/terms/">이용약관</a>
+<a href="/policies/overseas-transfer/">개인정보 국외 이전 안내</a>
+<a href="/policies/account-deletion/" aria-current="page">계정 삭제 안내</a>
+  </div>
+</footer>
+</body>
+</html>
