@@ -15,6 +15,7 @@
   - `/classroom-timetable/`
   - `/static-info/`
   - `/studyroom/`
+  - `/bff/` (한돌이 앱 전용 서버. `/bff/internal/`은 404)
   - `/relay/`
   - `/grafana/`
   - `/auth/` (Keycloak reverse proxy)
