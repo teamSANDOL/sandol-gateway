@@ -15,7 +15,7 @@
   - `/classroom-timetable/`
   - `/static-info/`
   - `/studyroom/`
-  - `/bff/` (한돌이 앱 전용 서버. `/bff/internal/`은 404)
+  - `/bff/` (한돌이 앱 전용 서버. `/bff/internal/`은 404. 예외: `BFF_INTERNAL_ALLOWED_IPS`(쉼표 IPv4/CIDR, 실제 연결 주소 기준, 비면 아무도 없음)에서 온 `DELETE /bff/internal/users/{id}`만 전달)
   - `/relay/`
   - `/grafana/`
   - `/auth/` (Keycloak reverse proxy)
