@@ -95,6 +95,7 @@
 <p>회사는 이용자의 회사 서비스에 대한 회원가입을 위하여 다음과 같은 정보를 수집합니다.</p>
 <ol class="lst">
 <li><span class="mk">1.</span><div class="bd"><p>필수 수집 정보: 이메일 주소, 비밀번호, 이름 및 닉네임</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>소셜 로그인(카카오, Google, Apple) 이용 시 제공받는 정보: 계정 식별자, 이메일 주소, 이름 또는 닉네임</p></div></li>
 </ol>
 </section>
 <section id="art-6">
@@ -155,6 +156,7 @@
 <li><span class="mk">1.</span><div class="bd"><p>NAVER Cloud Platform(네이버 지도 SDK): 빈 강의실 화면의 지도 표시에 쓰는 외부 지도 서비스입니다. 지도를 불러올 때 앱 식별자와 기기 정보가 네이버에 전송되며, 회사는 이를 제공받지 않습니다.</p></div></li>
 <li><span class="mk">2.</span><div class="bd"><p>주식회사 카카오(카카오 로그인): 이용자가 카카오 계정으로 로그인하면 카카오가 이용자의 동의에 따라 회사에 카카오 계정 식별자, 닉네임, 이메일 주소를 제공합니다.</p></div></li>
 <li><span class="mk">3.</span><div class="bd"><p>Google LLC(Google 로그인): 이용자가 Google 계정으로 로그인하면 Google이 이용자의 동의에 따라 회사에 Google 계정 식별자, 이름, 이메일 주소를 제공합니다.</p></div></li>
+<li><span class="mk">4.</span><div class="bd"><p>Apple Inc.(Apple로 로그인): 이용자가 Apple 계정으로 로그인하면 Apple이 이용자의 동의에 따라 회사에 Apple 계정 식별자, 이메일 주소(이메일 가리기를 선택한 경우 Apple의 중계 주소), 이름을 제공합니다.</p></div></li>
 </ol>
 <p>회원 계정 저장과 로그인 인증에 쓰는 Keycloak 인증 서버는 회사가 직접 운영하며, 외부에 위탁하지 않습니다.</p>
 </section>
@@ -191,6 +193,17 @@
 <li><span class="mk">7.</span><div class="bd"><p>거부 방법 및 절차: Google 로그인을 사용하지 않고 다른 방법으로 가입·로그인할 수 있습니다.</p></div></li>
 <li><span class="mk">8.</span><div class="bd"><p>거부의 효과: Google 계정을 이용한 로그인만 제한됩니다.</p></div></li>
 </ol>
+<p>회사는 Apple 로그인과 iOS 앱 알림 발송을 위하여 다음과 같이 개인정보를 Apple Inc.에 국외로 이전합니다.</p>
+<ol class="lst">
+<li><span class="mk">1.</span><div class="bd"><p>이전받는 자(연락처): Apple Inc. (https://www.apple.com/legal/privacy/contact/)</p></div></li>
+<li><span class="mk">2.</span><div class="bd"><p>이전 국가: 미국 등 Apple 서버 소재국</p></div></li>
+<li><span class="mk">3.</span><div class="bd"><p>이전 일시 및 방법: Apple 로그인, 회원 탈퇴 및 알림 발송 시점에 네트워크를 통한 전송</p></div></li>
+<li><span class="mk">4.</span><div class="bd"><p>이전 항목: (Apple 로그인·연동 해제) 인증 코드, 인증 토큰, 클라이언트 식별자 / (iOS 알림) 기기 알림 토큰, 알림 메시지 내용</p></div></li>
+<li><span class="mk">5.</span><div class="bd"><p>이전 목적: 로그인 인증, 회원 탈퇴 시 Apple 연동 해제, 푸시 알림 발송</p></div></li>
+<li><span class="mk">6.</span><div class="bd"><p>보유 및 이용 기간: 이전 목적 달성 시까지. Apple이 자체적으로 보관하는 정보는 Apple의 개인정보 처리방침에 따릅니다.</p></div></li>
+<li><span class="mk">7.</span><div class="bd"><p>거부 방법 및 절차: Apple 로그인 대신 다른 로그인 방법을 이용할 수 있고, 알림은 기기 설정에서 끌 수 있으나, 이 경우에도 기기 알림 토큰의 처리는 중단되지 않습니다. 국외 이전 자체를 거부하려면 contact@quanect.kr로 요청할 수 있습니다.</p></div></li>
+<li><span class="mk">8.</span><div class="bd"><p>거부의 효과: 국외 이전을 거부하는 경우 Apple 로그인, 알림 수신 등 서비스 이용이 제한될 수 있습니다.</p></div></li>
+</ol>
 </section>
 <section id="art-12">
 <h2>제12조(개인정보의 보유 및 이용기간)</h2>
@@ -200,7 +213,7 @@
 <li><span class="mk">3.</span><div class="bd"><p>접속 기록(IP 주소, 접속 일시, 요청 주소, 브라우저·기기 정보)은 부정 이용 방지와 안정적인 서비스 운영을 위하여 생성일부터 최대 1년간 보관합니다. 다만 「통신비밀보호법」에 따른 보관 기간(3개월)이 지난 기록은 그 전에 파기할 수 있습니다.</p></div></li>
 <li><span class="mk">4.</span><div class="bd"><p>푸시 토큰 및 함께 등록한 정보(플랫폼, 앱 버전·빌드 번호, 사용자 식별자, 알림 수신 설정, 광고성 정보 수신 동의·철회 이력)에는 정해진 자동 삭제 기한이 없습니다. 알림 발송 과정에서 더 이상 유효하지 않은(등록 해제된) 것으로 확인된 토큰의 등록 정보는 삭제합니다. 광고성 정보 수신 동의·철회 이력은 다른 회원 정보와 같은 절차·기한으로 보관·파기하며, 탈퇴 시 함께 삭제합니다. 이용자는 contact@quanect.kr로 삭제를 요청할 수 있습니다.</p></div></li>
 <li><span class="mk">5.</span><div class="bd"><p>Firebase Analytics로 수집한 앱 이용 기록의 보관 기간은 14개월입니다.</p></div></li>
-<li><span class="mk">6.</span><div class="bd"><p>회원이 탈퇴하면 알림 수신 설정과 광고성 정보 수신 동의·철회 이력을 포함한 계정 정보는 같은 절차·기한으로 삭제하며, 서버 백업 사본은 탈퇴일로부터 최대 30일 이내에 삭제합니다. 계정과 연동 서비스(앱 서버의 푸시 등록 정보 등, 카카오 연결 해제 포함)의 정보 삭제는 자동 연동으로 처리되며, 연동에는 최대 7일이 걸릴 수 있습니다.</p></div></li>
+<li><span class="mk">6.</span><div class="bd"><p>회원이 탈퇴하면 알림 수신 설정과 광고성 정보 수신 동의·철회 이력을 포함한 계정 정보는 같은 절차·기한으로 삭제하며, 서버 백업 사본은 탈퇴일로부터 최대 30일 이내에 삭제합니다. 계정과 연동 서비스(앱 서버의 푸시 등록 정보 등, 카카오 연결 해제, Apple 로그인 토큰 폐기 포함)의 정보 삭제는 자동 연동으로 처리되며, 연동에는 최대 7일이 걸릴 수 있습니다.</p></div></li>
 <li><span class="mk">7.</span><div class="bd"><p>자동 연동이 실패하면 관리자가 직접 조치하며, 이 경우 요청일부터 10일 이내에 지연 사유와 예정 기한(최대 30일)을 이메일로 알리고, 조치를 마치면 완료 사실을 이메일로 알립니다.</p></div></li>
 </ol>
 </section>
