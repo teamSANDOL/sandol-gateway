@@ -15,12 +15,13 @@
   - `/classroom-timetable/`
   - `/static-info/`
   - `/studyroom/`
+  - `/transportation/`
   - `/bff/` (한돌이 앱 전용 서버. `/bff/internal/`은 404. 예외: `BFF_INTERNAL_ALLOWED_IPS`(쉼표 IPv4/CIDR, 실제 연결 주소 기준, 비면 아무도 없음)에서 온 `DELETE /bff/internal/users/{id}`만 전달)
   - `/relay/`
   - `/grafana/`
   - `/auth/` (Keycloak reverse proxy)
 - 공통 헤더 전달 (`Host`, `X-Real-IP`, `X-Forwarded-For`, `X-User-ID`, `Origin`)
-- `/studyroom/`은 예외다. GET, HEAD, OPTIONS만 받고 본문은 1k까지이며 `X-User-ID`는 비워서 넘긴다.
+- `/studyroom/`과 `/transportation/`은 예외다. GET, HEAD, OPTIONS만 받고 본문은 1k까지이며 `X-User-ID`는 비워서 넘긴다.
 
 ---
 
