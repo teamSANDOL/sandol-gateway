@@ -10,6 +10,7 @@
 ## 📦 핵심 기능  
 - 요청 경로 기반 프록시 라우팅
   - `/meal/`
+  - `/meal-web/`
   - `/kakao-bot/`
   - `/notice-notification/`
   - `/classroom-timetable/`
@@ -19,6 +20,7 @@
   - `/relay/`
   - `/grafana/`
   - `/auth/` (Keycloak reverse proxy)
+  - `/`, `/assets/`, `/policies/`, `/owner-guide/`, `/login-complete/` (랜딩·정책 정적 페이지)
 - 공통 헤더 전달 (`Host`, `X-Real-IP`, `X-Forwarded-For`, `X-User-ID`, `Origin`)
 - `/studyroom/`은 예외다. GET, HEAD, OPTIONS만 받고 본문은 1k까지이며 `X-User-ID`는 비워서 넘긴다.
 
@@ -67,37 +69,6 @@ docker compose up -d --build
 
 ---
 
-## 🔁 Docker 서비스 구성 요약
-
-```yaml
-services:
-  gateway:
-    build: ./gateway
-    ports:
-      - "8010:80"
-    volumes:
-      - ./gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
-    command: ["/usr/local/openresty/bin/openresty", "-g", "daemon off;"]
-    depends_on:
-      - backend
-
-  backend:
-    build: ./test_api
-    ports:
-      - "8011:8011"
-    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8011"]
-```
-
----
-
-## 🚀 배포 가이드  
-- CI/CD 자동 배포 예정 (예: GitHub Actions 기반)
-- 도메인 연결: 예) `api.sandol.com`, `gateway.sandol.house.sio2.kr`
-- SSL: `Let's Encrypt` 및 `Certbot` 기반 인증서 적용 가능
-- 프록시 서버에 따라 내부 서비스 보안 정책 강화 가능
-
----
-
 📡 산돌이 프로젝트의 모든 API 요청은 이 Gateway를 통해 전달됩니다.
 
 
@@ -122,13 +93,10 @@ TLS(`routes/upstream-tls.inc`): 인증서 검증 항상 on(끄는 옵션 없음)
 
 ### 헤더 체인과 클라이언트 IP
 - 게이트웨이는 `X-Forwarded-For`(=`$remote_addr`로 덮어씀), `X-Forwarded-Proto: https`, `X-Forwarded-Host`, `X-Real-IP` 를 넘긴다. CloudFront 는 origin request policy 에 따라 헤더를 버리거나 덮어쓰고 자체 `X-Forwarded-For` 에 접속 IP 를 덧붙인다.
-- Keycloak 의 issuer 는 `KC_HOSTNAME` 전체 URL 로 고정이라 Host 와 무관하다. 그러나 클라이언트 IP(로그·brute force 감지)는 인증 서버 NPM 이 신뢰하는 프록시 대역(`KC_PROXY_TRUSTED_ADDRESSES` = NPM 주소)과 XFF 체인에 달려 있다. 체인(메인 게이트웨이 → CloudFront → NPM → Keycloak)의 마지막 홉이 아닌 주소가 신뢰 목록에 없으면 XFF 가 무시되어 모든 요청이 프록시 IP 로 보인다.
+- Keycloak 의 issuer 는 `KC_HOSTNAME` 전체 URL 로 고정이라 Host 와 무관하다. 그러나 클라이언트 IP(로그·brute force 감지)는 Keycloak 의 `KC_PROXY_TRUSTED_ADDRESSES` 와 XFF 체인에 달려 있다. 체인의 마지막 홉이 아닌 주소가 신뢰 목록에 없으면 XFF 가 무시되어 모든 요청이 프록시 IP 로 보인다.
 
 ### CloudFront 체크리스트
 - 캐시 정책 CachingDisabled, Origin request policy 는 모든 쿼리스트링·쿠키 전달, 헤더는 `Authorization`, `X-User-ID`, `Origin`, `X-Forwarded-*`, `X-Origin-Verify` 등 필요한 것 전달(Host 는 origin 호스트명 기준)
 - 허용 메서드 GET/HEAD/OPTIONS/PUT/POST/PATCH/DELETE
 - Origin 프로토콜 HTTPS only, origin 도메인 = 인증서 이름과 일치하는 호스트명, origin 응답 타임아웃을 로그인 흐름에 맞게 충분히
-- 우회 방지: CloudFront origin custom header 또는 메인 게이트웨이의 `*_UPSTREAM_SECRET_HEADER` 값을 NPM(Advanced `if ($http_x_origin_verify != "값") { return 403; }`)에서 검사
-
-### NPM 프록시 호스트
-Websockets 불필요, SSL 강제(Force SSL), HSTS 는 도메인 전체에 영향하므로 신중히, 인증서는 공인(Let's Encrypt 등) 사용. 사설 CA 면 `UPSTREAM_CA_BUNDLE` 로 지정.
+- 우회 방지: CloudFront origin custom header 또는 메인 게이트웨이의 `*_UPSTREAM_SECRET_HEADER` 값을 업스트림 앞단 프록시에서 검사
