@@ -5,7 +5,7 @@
 # BFF_INTERNAL_ALLOWED_IPS(쉼표, IPv4/CIDR)로 /bff/internal/users/{id} DELETE 를 허용할
 # 실제 연결 주소 목록($bff_internal_allowed)도 만든다. 미설정·빈 값이면 아무도 허용하지 않는다.
 set -eu
-DEFAULT="172.30.1.101,172.30.1.110,172.30.1.31"   # NPM, cloudflared CT110, cloudflared CT131
+DEFAULT="172.30.1.101,172.30.1.110,172.30.1.31"   # 기본 신뢰 프록시(NPM, cloudflared)
 OUT="${TRUSTED_PROXIES_CONF:-/usr/local/openresty/nginx/conf/trusted-proxies.conf}"
 LIST=$(printf '%s' "${GATEWAY_TRUSTED_PROXIES-$DEFAULT}" | tr -d ' \r\n')
 [ -n "$LIST" ] || { echo "GATEWAY_TRUSTED_PROXIES 가 비어 있음" >&2; exit 1; }
